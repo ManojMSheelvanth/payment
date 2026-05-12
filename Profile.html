@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile - PayLink Business</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcf8fa;
+        }
+        h1, h2, h3, .font-headline {
+            font-family: 'Hanken Grotesk', sans-serif;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#d3e4fe",
+                        "outline-variant": "#c6c6cd",
+                        "on-primary-fixed": "#131b2e",
+                        "background": "#fcf8fa",
+                        "surface-dim": "#dcd9db",
+                        "inverse-on-surface": "#f3f0f2",
+                        "surface-container-high": "#eae7e9",
+                        "primary-fixed": "#dae2fd",
+                        "secondary-fixed": "#d8e2ff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-tint": "#565e74",
+                        "surface": "#fcf8fa",
+                        "on-secondary-fixed": "#001a42",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "tertiary-container": "#0b1c30",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "surface-variant": "#e4e2e4",
+                        "surface-container": "#f0edef",
+                        "tertiary": "#000000",
+                        "secondary-container": "#2170e4",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "primary": "#000000",
+                        "on-secondary-container": "#fefcff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#75859d",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "surface-container-highest": "#e4e2e4",
+                        "outline": "#76777d",
+                        "inverse-surface": "#303032",
+                        "surface-bright": "#fcf8fa",
+                        "on-surface": "#1b1b1d",
+                        "secondary": "#0058be",
+                        "primary-container": "#131b2e",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f6f3f5",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "on-primary-container": "#7c839b",
+                        "on-secondary-fixed-variant": "#004395",
+                        "error-container": "#ffdad6",
+                        "on-background": "#1b1b1d",
+                        "inverse-primary": "#bec6e0",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "0.5rem",
+                        "lg": "2rem",
+                        "container-max": "1280px",
+                        "sm": "1rem",
+                        "md": "1.5rem",
+                        "gutter": "24px",
+                        "base": "4px",
+                        "xl": "3rem"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-surface-container shadow-sm border-b border-surface-variant dark:border-outline-variant">
+<div class="flex justify-between items-center px-md py-xs max-w-container-max mx-auto">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden border-2 border-on-secondary-container">
+<img alt="User profile photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uhUMg5aChTMv6_iwMuD1N8_fpads2rY3jCiEumGopRTq13zE79PRDRJD0q_lF8JdmcJr4S-Zj4iKuPm4G8jjAp1OkuqHFmM477_7z6XyW5kl5nPx0ySELE0HNgx19fT_jeypwwEZJqAAxqY_QMg9CaFMeBl1FZdVrT7aK03bstmidwYm2WLoQVlJ2CZE19khV545_dqH0lZNHwjrNcrO9-7hG5ugESDWQc3OoCe_Zw2atbeyDigIcDYaZjP"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">rofile</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-xs rounded-full hover:bg-surface-container-low transition-colors material-symbols-outlined text-on-surface-variant" data-icon="notifications">
+                notifications
+            </button>
+</div>
+</div>
+</header>
+<main class="flex-grow pt-24 pb-32 px-md max-w-container-max mx-auto w-full">
+<!-- Hero Section -->
+<section class="flex flex-col items-center mb-xl">
+<div class="relative">
+<div class="w-32 h-32 rounded-full border-4 border-white shadow-md overflow-hidden bg-surface-container">
+<img alt="Professional portrait of a rural entrepreneur" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uhUMg5aChTMv6_iwMuD1N8_fpads2rY3jCiEumGopRTq13zE79PRDRJD0q_lF8JdmcJr4S-Zj4iKuPm4G8jjAp1OkuqHFmM477_7z6XyW5kl5nPx0ySELE0HNgx19fT_jeypwwEZJqAAxqY_QMg9CaFMeBl1FZdVrT7aK03bstmidwYm2WLoQVlJ2CZE19khV545_dqH0lZNHwjrNcrO9-7hG5ugESDWQc3OoCe_Zw2atbeyDigIcDYaZjP"/>
+</div>
+<button class="absolute bottom-0 right-0 bg-secondary text-on-secondary p-2 rounded-full shadow-lg hover:scale-105 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+</div>
+<div class="text-center mt-md">
+<h2 class="font-headline-lg text-headline-lg text-primary">Aarav Sharma</h2>
+<div class="flex items-center justify-center gap-xs mt-1">
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container-highest px-2 py-0.5 rounded">GSTIN: 29ABCDE1234F1Z5</span>
+<span class="material-symbols-outlined text-secondary text-[16px]" data-icon="verified" style='font-variation-settings: "FILL" 1;'>verified</span>
+</div>
+</div>
+</section>
+<!-- Information List (Bento-style Grid for larger screens) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Business Details -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_1px_3px_rgba(15,23,42,0.03),0_4px_6px_rgba(15,23,42,0.05)] border border-surface-variant/30 dark:bg-surface-container">
+<div class="flex items-center gap-sm mb-md border-b border-surface-container pb-xs">
+<span class="material-symbols-outlined text-secondary" data-icon="business_center">business_center</span>
+<h3 class="font-headline-md text-headline-md text-primary">Business Details</h3>
+</div>
+<ul class="space-y-md">
+<li class="flex justify-between items-center">
+<div>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Business Name</p>
+<p class="font-body-md text-body-md text-on-surface">Sharma vegetables</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</li>
+<li class="flex justify-between items-center">
+<div>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-wider">CategorY</p><p class="font-label-sm text-label-sm text-outline uppercase tracking-wider"><span class="" style="color: rgb(27, 27, 29); font-size: 16px; letter-spacing: normal; text-transform: none;">Street Vending</span></p>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</li>
+<li class="flex justify-between items-center">
+<div>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-wider">GSTIN Status</p>
+<div class="flex items-center gap-xs mt-1">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<p class="font-body-md text-body-md text-on-surface">Active</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</li>
+</ul>
+</div>
+<!-- Personal Information -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_1px_3px_rgba(15,23,42,0.03),0_4px_6px_rgba(15,23,42,0.05)] border border-surface-variant/30 dark:bg-surface-container">
+<div class="flex items-center gap-sm mb-md border-b border-surface-container pb-xs">
+<span class="material-symbols-outlined text-secondary" data-icon="person_outline">person_outline</span>
+<h3 class="font-headline-md text-headline-md text-primary">Personal Information</h3>
+</div>
+<ul class="space-y-md">
+<li class="flex justify-between items-center">
+<div>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Phone Number</p>
+<p class="font-body-md text-body-md text-on-surface">+91 98765 43210</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</li>
+<li class="flex justify-between items-center">
+<div>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Address</p>
+<p class="font-body-md text-body-md text-on-surface">Indiranagar, Bangalore, KA</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</li>
+</ul>
+</div>
+<!-- Account Settings -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_1px_3px_rgba(15,23,42,0.03),0_4px_6px_rgba(15,23,42,0.05)] border border-surface-variant/30 dark:bg-surface-container">
+<div class="flex items-center gap-sm mb-md border-b border-surface-container pb-xs">
+<span class="material-symbols-outlined text-secondary" data-icon="settings">settings</span>
+<h3 class="font-headline-md text-headline-md text-primary">Account Settings</h3>
+</div>
+<div class="space-y-xs">
+<a class="flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-low transition-colors" href="#">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="shield">shield</span>
+<span class="font-body-md text-body-md text-on-surface">Security &amp; Privacy</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="arrow_forward_ios" style="font-size: 16px;">arrow_forward_ios</span>
+</a>
+<a class="flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-low transition-colors" href="#">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications_active">notifications_active</span>
+<span class="font-body-md text-body-md text-on-surface">Notification Preferences</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="arrow_forward_ios" style="font-size: 16px;">arrow_forward_ios</span>
+</a>
+<a class="flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-low transition-colors" href="#">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="account_balance">account_balance</span>
+<span class="font-body-md text-body-md text-on-surface">Linked Bank Accounts</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="arrow_forward_ios" style="font-size: 16px;">arrow_forward_ios</span>
+</a>
+</div>
+</div>
+<!-- Support & Legal -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-[0_1px_3px_rgba(15,23,42,0.03),0_4px_6px_rgba(15,23,42,0.05)] border border-surface-variant/30 dark:bg-surface-container">
+<div class="flex items-center gap-sm mb-md border-b border-surface-container pb-xs">
+<span class="material-symbols-outlined text-secondary" data-icon="info">info</span>
+<h3 class="font-headline-md text-headline-md text-primary">Support &amp; Legal</h3>
+</div>
+<div class="space-y-xs">
+<a class="flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-low transition-colors" href="#">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="help_center">help_center</span>
+<span class="font-body-md text-body-md text-on-surface">Help Center</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="arrow_forward_ios" style="font-size: 16px;">arrow_forward_ios</span>
+</a>
+<a class="flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-low transition-colors" href="#">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="gavel">gavel</span>
+<span class="font-body-md text-body-md text-on-surface">Terms of Service</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="arrow_forward_ios" style="font-size: 16px;">arrow_forward_ios</span>
+</a>
+<a class="flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-low transition-colors" href="#">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="privacy_tip">privacy_tip</span>
+<span class="font-body-md text-body-md text-on-surface">Privacy Policy</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="arrow_forward_ios" style="font-size: 16px;">arrow_forward_ios</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Logout Button -->
+<div class="mt-xl mb-lg">
+<button class="w-full flex items-center justify-center gap-sm py-md px-lg border-2 border-error text-error font-headline-md rounded-xl hover:bg-error-container/20 active:scale-95 transition-all" onclick="window.location.href='Login.html';">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+            Log Out
+        </button>
+<p class="text-center font-body-sm text-body-sm text-outline mt-md">PayLink Business v2.4.0</p>
+</div>
+</main>
+<!-- Footer for Web -->
+<footer class="hidden md:block w-full mt-auto bg-surface-container-low dark:bg-surface-dim">
+<div class="flex flex-col md:flex-row justify-between items-center gap-md px-lg py-xl max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">PayLink Business</div>
+<div class="flex gap-md font-body-sm text-body-sm text-on-surface-variant dark:text-on-surface">
+<a class="hover:underline decoration-primary transition-all" href="#">Privacy Policy</a>
+<a class="hover:underline decoration-primary transition-all" href="#">Terms of Service</a>
+<a class="hover:underline decoration-primary transition-all" href="#">Compliance</a>
+<a class="hover:underline decoration-primary transition-all" href="#">Help Center</a>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-on-surface">© 2024 PayLink Business. All rights reserved.</p>
+</div>
+</footer>
+<!-- BottomNavBar for Mobile -->
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white border-t border-gray-200 shadow-lg flex justify-around items-center h-16">
+
+    <!-- Home -->
+    <a class="flex flex-col items-center justify-center text-gray-500 hover:text-blue-600 transition-colors active:scale-90 duration-200"
+       href="Home.html">
+
+        <span class="material-symbols-outlined">
+            home
+        </span>
+
+        <span class="text-xs font-medium">
+            HOME
+        </span>
+
+    </a>
+
+    <!-- Analytics -->
+    <a class="flex flex-col items-center justify-center text-gray-500 hover:text-blue-600 transition-colors active:scale-90 duration-200"
+       href="Analytics.html">
+
+        <span class="material-symbols-outlined">
+            receipt_long
+        </span>
+
+        <span class="text-xs font-medium">
+            ANALYTICS
+        </span>
+
+    </a>
+
+    <!-- Profile -->
+    <a class="flex flex-col items-center justify-center text-white bg-blue-600 rounded-full px-5 py-2 active:scale-90 transition-transform duration-200"
+       href="Profile.html">
+
+        <span class="material-symbols-outlined"
+              style='font-variation-settings:"FILL" 1;'>
+
+            person
+
+        </span>
+
+        <span class="text-xs font-medium">
+            PROFILE
+        </span>
+
+    </a>
+
+</nav>

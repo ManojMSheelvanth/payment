@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign Up | PayLink Business</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-dim": "#dcd9db",
+                "secondary-container": "#2170e4",
+                "on-surface-variant": "#45464d",
+                "tertiary": "#000000",
+                "background": "#fcf8fa",
+                "on-primary-fixed": "#131b2e",
+                "on-secondary-fixed-variant": "#004395",
+                "on-background": "#1b1b1d",
+                "on-primary": "#ffffff",
+                "error-container": "#ffdad6",
+                "inverse-surface": "#303032",
+                "on-primary-fixed-variant": "#3f465c",
+                "tertiary-container": "#0b1c30",
+                "on-error": "#ffffff",
+                "outline-variant": "#c6c6cd",
+                "secondary-fixed-dim": "#adc6ff",
+                "on-surface": "#1b1b1d",
+                "primary": "#000000",
+                "inverse-primary": "#bec6e0",
+                "on-tertiary-fixed-variant": "#38485d",
+                "on-secondary": "#ffffff",
+                "tertiary-fixed-dim": "#b7c8e1",
+                "surface": "#fcf8fa",
+                "on-error-container": "#93000a",
+                "primary-fixed-dim": "#bec6e0",
+                "surface-bright": "#fcf8fa",
+                "secondary-fixed": "#d8e2ff",
+                "surface-tint": "#565e74",
+                "outline": "#76777d",
+                "surface-container-highest": "#e4e2e4",
+                "surface-container-lowest": "#ffffff",
+                "primary-fixed": "#dae2fd",
+                "tertiary-fixed": "#d3e4fe",
+                "on-tertiary-container": "#75859d",
+                "on-secondary-container": "#fefcff",
+                "on-tertiary": "#ffffff",
+                "surface-container-low": "#f6f3f5",
+                "surface-container-high": "#eae7e9",
+                "surface-container": "#f0edef",
+                "error": "#ba1a1a",
+                "secondary": "#0058be",
+                "on-primary-container": "#7c839b",
+                "on-secondary-fixed": "#001a42",
+                "primary-container": "#131b2e",
+                "inverse-on-surface": "#f3f0f2",
+                "on-tertiary-fixed": "#0b1c30",
+                "surface-variant": "#e4e2e4"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "xl": "3rem",
+                "xs": "0.5rem",
+                "base": "4px",
+                "md": "1.5rem",
+                "sm": "1rem",
+                "container-max": "1280px",
+                "lg": "2rem",
+                "gutter": "24px"
+            },
+            "fontFamily": {
+                "headline-lg-mobile": ["Hanken Grotesk"],
+                "label-md": ["Inter"],
+                "label-sm": ["Inter"],
+                "body-sm": ["Inter"],
+                "body-lg": ["Inter"],
+                "headline-md": ["Hanken Grotesk"],
+                "headline-lg": ["Hanken Grotesk"],
+                "body-md": ["Inter"],
+                "display-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #F8FAFC;
+        }
+        .step-transition {
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Header / TopAppBar (Modified for Transactional Flow) -->
+<header class="bg-surface docked full-width top-0 shadow-sm border-b border-outline-variant flex justify-between items-center w-full h-16 px-sm md:px-lg max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary">
+            PayLink Business
+        </div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">help</span>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-200" href="#">Support</a>
+</div>
+</header>
+<main class="min-h-[calc(100vh-64px)] flex flex-col items-center pt-md px-sm">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant mb-xl p-lg">
+<!-- Progress Stepper -->
+<div class="mb-md">
+<span class="text-secondary font-label-md uppercase tracking-wider">Step 1 of 3</span>
+</div>
+<div class="mb-lg">
+<h1 class="text-headline-md font-bold text-on-surface mb-xs">Welcome to PayLink</h1>
+<p class="font-body-sm text-on-surface-variant">Let's start with your basic information to get your business verified.</p>
+</div>
+<!-- Form Container -->
+<form action="#" class="space-y-md">
+<!-- Step 1: Personal (Active) -->
+<div class="space-y-md" id="step-1">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant px-base">Full Name</label>
+<input class="w-full h-14 px-md rounded-lg border border-outline-variant bg-surface focus:ring-2 focus:ring-secondary focus:ring-offset-2 focus:border-secondary outline-none transition-all placeholder:text-outline" placeholder="Johnathan Doe" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant px-base">Gender</label>
+<select class="w-full h-14 px-md rounded-lg border border-outline-variant bg-surface focus:ring-2 focus:ring-secondary focus:ring-offset-2 focus:border-secondary outline-none transition-all appearance-none">
+<option>Select</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant px-base">DOB</label>
+<input class="w-full h-14 px-md pr-10 rounded-lg border border-outline-variant bg-surface focus:ring-2 focus:ring-secondary focus:ring-offset-2 focus:border-secondary outline-none transition-all" type="date"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant px-base">Phone Number</label>
+<div class="relative">
+<span class="absolute left-md top-1/2 -translate-y-1/2 text-outline font-label-md">+91</span>
+<input class="w-full h-14 pl-xl pr-md rounded-lg border border-outline-variant bg-surface focus:ring-2 focus:ring-secondary focus:ring-offset-2 focus:border-secondary outline-none transition-all placeholder:text-outline" placeholder="9876543210" type="tel"/>
+</div>
+</div><div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant px-base">Permanent Address</label>
+<textarea class="w-full p-md rounded-lg border border-outline-variant bg-surface focus:ring-2 focus:ring-secondary focus:ring-offset-2 focus:border-secondary outline-none transition-all placeholder:text-outline resize-none" placeholder="Enter your full residential address" rows="3"></textarea>
+</div>
+</div>
+<!-- Step 2: Business (Hidden in Demo) -->
+<div class="hidden space-y-md" id="step-2">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant px-base">GSTIN / Tax ID</label>
+<input class="w-full h-14 px-md rounded-lg border border-outline-variant bg-surface focus:ring-2 focus:ring-secondary focus:ring-offset-2 focus:border-secondary outline-none transition-all placeholder:text-outline" placeholder="22AAAAA0000A1Z5" type="text"/>
+<span class="text-xs text-on-surface-variant px-base">Required for business settlements</span>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant px-base">Registered Business Address</label>
+<textarea class="w-full p-md rounded-lg border border-outline-variant bg-surface focus:ring-2 focus:ring-secondary focus:ring-offset-2 focus:border-secondary outline-none transition-all placeholder:text-outline resize-none" placeholder="Suite 400, Business District..." rows="3"></textarea>
+</div>
+</div>
+<!-- Step 3: Security (Hidden in Demo) -->
+<div class="hidden space-y-md" id="step-3">
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant px-base">Create Password</label>
+<input class="w-full h-14 px-md rounded-lg border border-outline-variant bg-surface focus:ring-2 focus:ring-secondary focus:ring-offset-2 focus:border-secondary outline-none transition-all" placeholder="••••••••" type="password"/>
+<div class="flex gap-1 px-base mt-xs">
+<div class="h-1 flex-grow rounded-full bg-secondary"></div>
+<div class="h-1 flex-grow rounded-full bg-secondary"></div>
+<div class="h-1 flex-grow rounded-full bg-secondary"></div>
+<div class="h-1 flex-grow rounded-full bg-outline-variant"></div>
+</div>
+<span class="text-xs text-on-surface-variant px-base">Strength: Strong</span>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant px-base">Confirm Password</label>
+<input class="w-full h-14 px-md rounded-lg border border-outline-variant bg-surface focus:ring-2 focus:ring-secondary focus:ring-offset-2 focus:border-secondary outline-none transition-all" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- Actions -->
+<div class="pt-md">
+<button 
+  class="w-full h-14 bg-secondary text-on-secondary rounded-lg font-label-md shadow-md active:scale-95 transition-transform duration-150 flex items-center justify-center gap-xs" 
+  onclick="window.location.href='OTP.html'" 
+  type="button"
+>
+    Continue  
+    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<div class="mt-lg text-center">
+<span class="text-on-surface-variant font-body-sm">Already have an account?</span>
+<a class="text-secondary font-label-md ml-xs hover:underline" href="Login.html">Login</a>
+</div>
+</div>
+</form>
+</div>
+<!-- Trust Badge Section (Modern Layout) -->
+<div class="w-full max-w-md grid grid-cols-2 gap-sm pb-xl p-lg">
+<div class="bg-surface-container-low p-sm rounded-lg flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-on-surface">Secure SSL</span>
+<span class="text-[10px] text-on-surface-variant">256-bit Encryption</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-sm rounded-lg flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-on-surface">RBI Regulated</span>
+<span class="text-[10px] text-on-surface-variant">Compliance Ready</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant full-width py-md px-sm md:px-lg max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-center gap-sm">
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 PayLink Business Inc. All rights reserved.</p>
+<nav class="flex gap-md">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary underline transition-all" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary underline transition-all" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary underline transition-all" href="#">Security</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary underline transition-all" href="#">Help Center</a>
+</nav>
+</div>
+</footer>
+<!-- Abstract Background Element for Modern Look -->
+<div class="fixed top-0 right-0 -z-10 w-1/3 h-1/2 bg-gradient-to-bl from-secondary/5 to-transparent blur-3xl pointer-events-none"></div>
+<div class="fixed bottom-0 left-0 -z-10 w-1/4 h-1/3 bg-gradient-to-tr from-secondary/5 to-transparent blur-3xl pointer-events-none"></div>
+</body></html>

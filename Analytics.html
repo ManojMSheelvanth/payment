@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<style>
+    body {
+        font-family: 'Hanken Grotesk', sans-serif;
+        background-color: #fcf8fa;
+        min-height: max(884px, 100dvh);
+    }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    .neon-border-gradient {
+        position: relative;
+    }
+
+    .neon-border-gradient::after {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        padding: 1px;
+        border-radius: inherit;
+        background: linear-gradient(135deg, #0058be, #7000ff, #ffade2);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+    }
+</style>
+
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                secondary: "#0058be",
+                surface: "#fcf8fa",
+                "on-surface": "#1b1b1d",
+                "on-surface-variant": "#45464d",
+                "on-secondary": "#ffffff",
+                "outline-variant": "#c6c6cd"
+            }
+        }
+    }
+}
+</script>
+
+</head>
+
+<body class="text-on-surface min-h-screen pb-24">
+
+<!-- Header -->
+<header class="fixed top-0 left-0 w-full z-50 bg-white/70 backdrop-blur-xl border-b border-outline-variant/30 flex justify-between items-center px-5 h-16">
+
+    <div class="flex items-center gap-3">
+
+        <div class="w-10 h-10 rounded-full border-2 border-secondary/20 overflow-hidden shadow-sm">
+            <img
+                alt="User Profile"
+                class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtdum5vX-jdh5JXha59WV9e_p4jK958qnOkzEC_OXZHMd0TpJoi0EIeHCyFP5-Fk37eoslMxMZvzCVlQY2TjfGZrPh-D7Q4zEd0PBGgpSQpWZ3mmC_lKhClC2jF5KTwqlblFJ209ShD3XX_9TeGH6Wv9dchOia1Ew1cMDgBlN66s-sbAlli_N7K5ce9ND6I0TJ48ZSwqHo6N15w_d8OQ9-divW7EaqbmtFrlql-0IufzTLu2hfVmoqIYh-HFEzdMdrbQ6l-MLB_CSs"
+            />
+        </div>
+
+        <div>
+            <p class="text-xs text-on-surface-variant">Welcome Back</p>
+            <h1 class="text-2xl font-bold">GST Analytics</h1>
+        </div>
+
+    </div>
+
+    <button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-black/5">
+        <span class="material-symbols-outlined">notifications</span>
+    </button>
+
+</header>
+
+<!-- Main -->
+<main class="pt-20 px-5 space-y-6">
+
+    <!-- Time Filters -->
+    <div class="flex gap-2 p-1.5 glass-card rounded-full w-fit">
+
+        <button
+            id="dayBtn"
+            onclick="changeData('day')"
+            class="filter-btn bg-secondary text-on-secondary shadow-md font-bold px-6 py-2 rounded-full transition-all">
+            Day
+        </button>
+
+        <button
+            id="weekBtn"
+            onclick="changeData('week')"
+            class="filter-btn text-on-surface-variant px-6 py-2 rounded-full transition-all hover:text-secondary">
+            Week
+        </button>
+
+        <button
+            id="monthBtn"
+            onclick="changeData('month')"
+            class="filter-btn text-on-surface-variant px-6 py-2 rounded-full transition-all hover:text-secondary">
+            Month
+        </button>
+
+    </div>
+
+    <!-- Revenue Card -->
+    <div class="neon-border-gradient glass-card rounded-3xl p-6 space-y-4">
+
+        <div class="flex justify-between items-start">
+
+            <div>
+                <p class="text-sm text-on-surface-variant">Total Revenue</p>
+
+                <h2
+                    id="revenueAmount"
+                    class="text-5xl font-extrabold tracking-tight mt-1">
+                    ₹4,950
+                </h2>
+            </div>
+
+            <div class="bg-secondary/10 px-3 py-1 rounded-full flex items-center gap-1 border border-secondary/20">
+                <span class="material-symbols-outlined text-sm text-secondary">
+                    trending_up
+                </span>
+
+                <span class="text-sm text-secondary font-bold">
+                    +12.5%
+                </span>
+            </div>
+
+        </div>
+
+        <div class="flex items-center gap-4 text-on-surface-variant">
+
+            <div class="flex -space-x-2">
+
+                <div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center text-[10px] border border-white text-secondary font-bold">
+                    TC
+                </div>
+
+                <div class="w-6 h-6 rounded-full bg-pink-100 flex items-center justify-center text-[10px] border border-white text-secondary font-bold">
+                    SA
+                </div>
+
+            </div>
+
+            <p class="text-sm opacity-80">
+                Updated 2 mins ago
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Graph -->
+    <div class="glass-card rounded-3xl p-5">
+
+        <div class="flex justify-between items-center mb-6">
+
+            <h3 class="text-2xl font-semibold">
+                Revenue Insights
+            </h3>
+
+            <span class="material-symbols-outlined text-on-surface-variant">
+                more_horiz
+            </span>
+
+        </div>
+
+        <!-- Bars -->
+        <div
+            id="graphBars"
+            class="h-48 w-full relative flex items-end justify-between gap-1 px-2">
+
+            <div class="bar w-3 bg-secondary/10 rounded-t-full h-[40%] transition-all duration-500"></div>
+            <div class="bar w-3 bg-secondary/10 rounded-t-full h-[60%] transition-all duration-500"></div>
+            <div class="bar w-3 bg-secondary/80 rounded-t-full h-[85%] transition-all duration-500"></div>
+            <div class="bar w-3 bg-secondary/10 rounded-t-full h-[55%] transition-all duration-500"></div>
+            <div class="bar w-3 bg-blue-400/40 rounded-t-full h-[95%] transition-all duration-500"></div>
+            <div class="bar w-3 bg-secondary/60 rounded-t-full h-[75%] transition-all duration-500"></div>
+            <div class="bar w-3 bg-secondary/10 rounded-t-full h-[45%] transition-all duration-500"></div>
+
+        </div>
+
+        <!-- Labels -->
+        <div class="flex justify-between mt-4 px-2 text-xs text-on-surface-variant/60 font-bold">
+
+            <span>MON</span>
+            <span>TUE</span>
+            <span>WED</span>
+            <span>THU</span>
+            <span>FRI</span>
+            <span>SAT</span>
+            <span>SUN</span>
+
+        </div>
+
+    </div>
+
+    <!-- Analytics Cards -->
+    <div class="grid grid-cols-2 gap-4">
+
+        <div class="glass-card rounded-3xl p-5 flex flex-col justify-between aspect-square">
+
+            <div class="w-10 h-10 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined">
+                    schedule
+                </span>
+            </div>
+
+            <div>
+                <p class="text-sm text-on-surface-variant">
+                    Peak Hour
+                </p>
+
+                <h4 class="text-2xl font-bold">
+                    2 PM
+                </h4>
+
+                <p class="text-sm text-secondary font-bold mt-1">
+                    High Vol.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 flex flex-col justify-between aspect-square">
+
+            <div class="w-10 h-10 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined">
+                    monitoring
+                </span>
+            </div>
+
+            <div>
+                <p class="text-sm text-on-surface-variant">
+                    Avg/Hour
+                </p>
+
+                <h4 class="text-2xl font-bold">
+                    ₹250
+                </h4>
+
+                <p class="text-sm text-secondary font-bold mt-1">
+                    Stable
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- Bottom Navigation -->
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full z-50 rounded-t-3xl bg-white/90 backdrop-blur-xl border-t border-black/5 shadow-lg flex justify-around items-center h-20 px-4">
+
+    <!-- HOME -->
+    <a 
+        class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-secondary transition-all duration-200 active:scale-90"
+        href="Home.html">
+
+        <span class="material-symbols-outlined">
+            home
+        </span>
+
+        <span class="text-xs font-medium">
+            Home
+        </span>
+
+    </a>
+
+    <!-- ANALYTICS -->
+    <a 
+        class="flex flex-col items-center justify-center text-secondary bg-secondary/10 rounded-2xl px-5 py-2 transition-all duration-200 active:scale-90"
+        href="Analytics.html">
+
+        <span 
+            class="material-symbols-outlined"
+            style='font-variation-settings:"FILL" 1;'>
+
+            insights
+
+        </span>
+
+        <span class="text-xs font-bold">
+            Analytics
+        </span>
+
+    </a>
+
+    <!-- PROFILE -->
+    <a 
+        class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-secondary transition-all duration-200 active:scale-90"
+        href="Profile.html">
+
+        <span class="material-symbols-outlined">
+            person
+        </span>
+
+        <span class="text-xs font-medium">
+            Profile
+        </span>
+
+    </a>
+
+</nav>
+        <span class="text-xs font-bold">
+            Analytics
+        </span>
+    </a>
+
+    <a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-secondary" href="Profile.html">
+        <span class="material-symbols-outlined">
+            person
+        </span>
+
+        <span class="text-xs">
+            Profile
+        </span>
+    </a>
+
+</nav>
+
+<!-- JavaScript -->
+<script>
+
+const revenueAmount = document.getElementById("revenueAmount");
+
+const graphData = {
+
+    day: {
+        revenue: "₹4,950",
+        bars: [40, 60, 85, 55, 95, 75, 45]
+    },
+
+    week: {
+        revenue: "₹28,450",
+        bars: [70, 90, 60, 85, 100, 95, 80]
+    },
+
+    month: {
+        revenue: "₹1,24,800",
+        bars: [50, 75, 95, 65, 85, 100, 90]
+    }
+
+};
+
+function changeData(type) {
+
+    revenueAmount.innerText = graphData[type].revenue;
+
+    const bars = document.querySelectorAll(".bar");
+
+    bars.forEach((bar, index) => {
+        bar.style.height = graphData[type].bars[index] + "%";
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+
+        btn.classList.remove(
+            "bg-secondary",
+            "text-on-secondary",
+            "shadow-md",
+            "font-bold"
+        );
+
+        btn.classList.add(
+            "text-on-surface-variant"
+        );
+
+    });
+
+    document.getElementById(type + "Btn").classList.add(
+        "bg-secondary",
+        "text-on-secondary",
+        "shadow-md",
+        "font-bold"
+    );
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#dcd9db",
+                      "tertiary-fixed": "#d3e4fe",
+                      "outline": "#76777d",
+                      "secondary": "#0058be",
+                      "on-tertiary-container": "#75859d",
+                      "on-surface": "#1b1b1d",
+                      "on-secondary-fixed-variant": "#004395",
+                      "on-primary-container": "#7c839b",
+                      "surface-container-low": "#f6f3f5",
+                      "primary-fixed": "#dae2fd",
+                      "primary": "#000000",
+                      "surface-bright": "#fcf8fa",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed-dim": "#bec6e0",
+                      "tertiary-fixed-dim": "#b7c8e1",
+                      "on-tertiary-fixed-variant": "#38485d",
+                      "inverse-on-surface": "#f3f0f2",
+                      "tertiary-container": "#0b1c30",
+                      "surface-container-high": "#eae7e9",
+                      "surface-variant": "#e4e2e4",
+                      "surface-container": "#f0edef",
+                      "error": "#ba1a1a",
+                      "inverse-primary": "#bec6e0",
+                      "on-background": "#1b1b1d",
+                      "on-tertiary-fixed": "#0b1c30",
+                      "on-secondary-fixed": "#001a42",
+                      "background": "#fcf8fa",
+                      "surface-container-highest": "#e4e2e4",
+                      "outline-variant": "#c6c6cd",
+                      "surface-tint": "#565e74",
+                      "on-primary-fixed": "#131b2e",
+                      "on-secondary-container": "#fefcff",
+                      "primary-container": "#131b2e",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "inverse-surface": "#303032",
+                      "on-error-container": "#93000a",
+                      "error-container": "#ffdad6",
+                      "tertiary": "#000000",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "secondary-container": "#2170e4",
+                      "on-surface-variant": "#45464d",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed": "#d8e2ff",
+                      "surface": "#fcf8fa",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "3rem",
+                      "sm": "1rem",
+                      "container-max": "1280px",
+                      "md": "1.5rem",
+                      "base": "4px",
+                      "lg": "2rem",
+                      "xs": "0.5rem",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "display-lg": ["Hanken Grotesk"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg-mobile": ["Hanken Grotesk"],
+                      "headline-lg": ["Hanken Grotesk"],
+                      "label-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-md": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                      "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shadow-soft {
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 4px 6px rgba(15, 23, 42, 0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
+<!-- Top Navigation Anchor -->
+<header class="bg-surface dark:bg-surface-container shadow-sm border-b border-outline-variant dark:border-outline sticky top-0 z-50">
+<div class="flex justify-between items-center w-full h-16 px-md max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-on-primary-fixed">
+                PayLink Business
+            </div>
+<div class="flex items-center gap-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Support</span>
+<span class="material-symbols-outlined text-secondary" data-icon="help_outline">help_outline</span>
+</div>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center px-sm py-md w-full">
+<!-- Progress Indicator -->
+<div class="w-full max-w-md mb-lg">
+<div class="flex justify-between items-center px-xs mb-xs">
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Step 3 of 3</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Business Details</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full w-full"></div>
+</div>
+</div>
+<!-- Registration Card -->
+<div class="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-soft p-md border border-surface-variant">
+
+  <div class="mb-lg">
+    <h1 class="font-headline-md text-headline-md text-primary mb-xs">
+      Security &amp; Business Details
+    </h1>
+
+    <p class="font-body-sm text-body-sm text-on-surface-variant">
+      Please provide your official business information for verification.
+    </p>
+  </div>
+
+  <form class="space-y-md">
+
+    <!-- GSTIN -->
+    <div class="space-y-xs">
+      <label class="font-label-md text-label-md text-on-surface" for="gstin">
+        GSTIN Number
+      </label>
+
+      <input
+        class="w-full px-4 py-3 bg-white border border-outline-variant rounded-lg focus:ring-2 focus:ring-secondary focus:ring-offset-2 focus:border-secondary outline-none transition-all font-body-md uppercase"
+        id="gstin"
+        placeholder="11AA22BB33CC"
+        type="text"
+      />
+    </div>
+
+    <!-- Password -->
+    <div class="space-y-xs">
+      <label class="font-label-md text-label-md text-on-surface" for="password">
+        Password
+      </label>
+
+      <div class="relative">
+        <input
+          class="w-full px-4 py-3 bg-white border border-outline-variant rounded-lg focus:ring-2 focus:ring-secondary focus:ring-offset-2 focus:border-secondary outline-none transition-all font-body-md pr-12"
+          id="password"
+          placeholder="123123"
+          type="password"
+        />
+
+        <button
+          class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-secondary transition-colors"
+          type="button"
+          onclick="togglePassword('password')"
+        >
+          <span class="material-symbols-outlined">visibility</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="space-y-xs">
+      <label class="font-label-md text-label-md text-on-surface" for="confirm-password">
+        Confirm Password
+      </label>
+
+      <div class="relative">
+        <input
+          class="w-full px-4 py-3 bg-white border border-outline-variant rounded-lg focus:ring-2 focus:ring-secondary focus:ring-offset-2 focus:border-secondary outline-none transition-all font-body-md pr-12"
+          id="confirm-password"
+          placeholder="123123"
+          type="password"
+        />
+
+        <button
+          class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-secondary transition-colors"
+          type="button"
+          onclick="togglePassword('confirm-password')"
+        >
+          <span class="material-symbols-outlined">visibility</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Error Message -->
+    <p id="error-message" class="text-red-500 text-center hidden">
+      Invalid GSTIN or Password
+    </p>
+
+    <!-- Confirm Button -->
+    <button
+      type="button"
+      onclick="validateLogin()"
+      class="w-full h-12 bg-secondary text-white rounded-lg font-semibold hover:brightness-110 transition-all"
+    >
+      Confirm
+    </button>
+
+  </form>
+</div>
+
+<script>
+
+  // Show / Hide Password
+  function togglePassword(id) {
+
+    const input = document.getElementById(id);
+
+    if (input.type === "password") {
+      input.type = "text";
+    } else {
+      input.type = "password";
+    }
+  }
+
+  // Validation Function
+  function validateLogin() {
+
+    const gstin =
+      document.getElementById("gstin").value.trim().toUpperCase();
+
+    const password =
+      document.getElementById("password").value;
+
+    const confirmPassword =
+      document.getElementById("confirm-password").value;
+
+    // Fixed credentials
+    const validGSTIN = "11AA22BB33CC";
+    const validPassword = "123123";
+
+    // Check credentials
+    if (
+      gstin === validGSTIN &&
+      password === validPassword &&
+      confirmPassword === validPassword
+    ) {
+
+      // Hyper reference to next page
+      window.location.href = "registration successful.html";
+
+    } else {
+
+      // Show error message
+      document
+        .getElementById("error-message")
+        .classList.remove("hidden");
+    }
+  }
+
+</script>
+<!-- Registered Address -->
+<!-- Navigation Buttons -->
+<div class="flex gap-sm pt-md flex-col"><a class="w-full py-3 px-4 border border-secondary text-secondary font-semibold rounded-lg hover:bg-secondary/5 transition-colors text-center" href="{{DATA:SCREEN:SCREEN_46}}">Back</a></div></form>
+<div class="mt-md text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Already have an account? <a class="text-secondary font-semibold hover:underline" href="Login.html">Login</a>
+</p>
+</div>
+</div>
+<!-- Security Badges -->
+<div class="mt-xl w-full max-w-md">
+<div class="flex justify-center items-center gap-md opacity-60 grayscale hover:grayscale-0 transition-all duration-300">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-on-surface-variant mb-xs" data-icon="verified_user">verified_user</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SSL Secured</span>
+</div>
+<div class="w-px h-8 bg-outline-variant"></div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-on-surface-variant mb-xs" data-icon="lock">lock</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">PCI DSS</span>
+</div>
+<div class="w-px h-8 bg-outline-variant"></div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-on-surface-variant mb-xs" data-icon="shield">shield</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">AES-256</span>
+</div>
+</div>
+<p class="mt-md text-center font-label-sm text-label-sm text-outline px-md">
+                Your data is encrypted and stored securely in accordance with local financial regulations.
+            </p>
+</div>
+</main>
+<!-- Footer Component -->
+<footer class="bg-surface dark:bg-surface-container border-t border-outline-variant dark:border-outline py-md mt-auto">
+<div class="max-w-container-max mx-auto px-md">
+<div class="flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="font-label-sm text-label-sm text-on-surface-variant">
+                © 2024 PayLink Business Inc. All rights reserved.
+            </div>
+<nav class="flex flex-wrap justify-center gap-md">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors underline" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors underline" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors underline" href="#">Security</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors underline" href="#">Help Center</a>
+</nav>
+</div>
+</div>
+</footer>
+</body></html>
